@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>天文地圖 — UI 原型（Phase 0，全為 Mock）</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="proto.css">
+</head>
+<body>
+<a class="skip" href="#stage">跳至 3D 場景</a>
+
+<header class="topbar" role="banner">
+  <div class="brand">◉ 天文地圖 <span class="badge-mock" title="此原型使用 Mock 資料與 Mock 場景">PROTOTYPE · MOCK</span></div>
+  <form class="search" role="search" onsubmit="return false">
+    <label class="sr" for="q">搜尋天體</label>
+    <input id="q" type="search" placeholder="搜尋天體（例：火星、Mars）  /" autocomplete="off"
+           role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list">
+    <ul id="results" role="listbox" hidden></ul>
+  </form>
+  <label class="date">模擬日期
+    <input id="date" type="date" value="2026-12-01">
+  </label>
+  <button id="btn-settings" aria-haspopup="dialog">設定</button>
+</header>
+
+<aside class="left" aria-label="天體列表與探索模式">
+  <div class="seg" role="tablist" aria-label="探索模式">
+    <button role="tab" aria-selected="true" data-mode="space">太空</button>
+    <button role="tab" aria-selected="false" data-mode="surface">地表</button>
+  </div>
+  <h2>天體</h2>
+  <ul id="bodies" class="list" role="listbox" aria-label="天體列表"></ul>
+  <p id="empty" class="state" hidden>沒有符合的天體。</p>
+</aside>
+
+<main id="stage" class="stage" tabindex="-1" aria-label="3D 天文地圖場景（Mock）">
+  <canvas id="canvas" aria-hidden="true"></canvas>
+  <div class="hint" id="hint">拖曳旋轉 · 滾輪縮放 · 點選天體 · 方向鍵微調視角</div>
+  <div id="loading" class="overlay state" role="status">載入場景中…</div>
+  <div id="error" class="overlay state err" role="alert" hidden>
+    場景載入失敗（Mock 錯誤狀態） <button id="retry">重試</button>
+  </div>
+  <div class="coords" aria-live="off"><span id="coord">相機：—</span></div>
+</main>
+
+<aside class="right" aria-label="天體資訊與 AI 助手">
+  <section aria-labelledby="info-h">
+    <h2 id="info-h">天體資訊 <span class="badge-mock">MOCK 資料</span></h2>
+    <div id="info" class="state">尚未選取天體。請從左側列表或場景點選。</div>
+  </section>
+  <section aria-labelledby="ai-h">
+    <h2 id="ai-h">AI 助手 <span class="badge-mock">MOCK AI</span></h2>
+    <div id="chat" class="chat" role="log" aria-live="polite"></div>
+    <div class="chips" id="chips"></div>
+    <form id="chat-form" class="chat-form">
+      <label class="sr" for="chat-in">詢問 AI</label>
+      <input id="chat-in" placeholder="詢問 AI…" autocomplete="off">
+      <button>送出</button>
+    </form>
+  </section>
+</aside>
+
+<footer class="bottombar" role="toolbar" aria-label="時間、飛行與尺度控制">
+  <div class="grp" role="group" aria-label="時間">
+    <button id="t-slow" aria-label="減速">⏪</button>
+    <button id="t-play" aria-label="暫停／播放" aria-pressed="false">⏸</button>
+    <button id="t-fast" aria-label="加速">⏩</button>
+    <output id="t-rate" class="mono">1×</output>
+  </div>
+  <div class="grp" role="group" aria-label="尺度">
+    <button id="scale" aria-pressed="false">展示尺度</button>
+  </div>
+  <div class="grp" role="group" aria-label="飛行">
+    <label>飛行速度 <input id="speed" type="range" min="1" max="5" value="3"></label>
+    <button id="goto" disabled>飛往選取天體</button>
+  </div>
+</footer>
+
+<dialog id="settings" aria-labelledby="set-h">
+  <h2 id="set-h">設定</h2>
+  <label>語言 <select><option>繁體中文</option><option disabled>English（待擴充）</option></select></label>
+  <label><input type="checkbox" id="reduce"> 減少動態效果</label>
+  <form method="dialog"><button>關閉</button></form>
+</dialog>
+
+<script src="mock-data.js"></script>
+<script src="proto.js"></script>
+</body>
+</html>

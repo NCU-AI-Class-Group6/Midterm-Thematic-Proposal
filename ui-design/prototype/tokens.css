@@ -1,0 +1,36 @@
+/* D / UI-UX — Design tokens (framework-independent, Phase 0)
+   與框架無關；A 確立前端框架後可直接匯入或轉為框架主題。 */
+:root {
+  /* Color — 深色太空任務控制中心 */
+  --c-bg-0: #05070d;          /* 場景底色 */
+  --c-bg-1: #0b101b;          /* 面板底 */
+  --c-bg-2: #131a29;          /* 浮起元件 */
+  --c-line: #25304a;          /* 邊線 */
+  --c-text: #e6ecf8;          /* 主文字 對比 ≥ 15:1 */
+  --c-text-dim: #9aa8c4;      /* 次文字 對比 ≥ 7:1 on bg-1 */
+  --c-accent: #4cc9f0;        /* 主強調（青） */
+  --c-accent-2: #ffb703;      /* 次強調（琥珀，警示／選取） */
+  --c-ok: #4ade80;
+  --c-warn: #ffb703;
+  --c-err: #ff6b6b;
+  --c-mock: #c084fc;          /* Mock 資料標示專用 */
+  --panel-alpha: rgba(11, 16, 27, 0.82);
+
+  /* Typography */
+  --f-ui: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+  --t-xs: 12px; --t-sm: 14px; --t-md: 16px; --t-lg: 20px; --t-xl: 28px;
+
+  /* Spacing (4px grid) */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-6: 24px; --s-8: 32px;
+
+  /* Shape / motion */
+  --r-sm: 6px; --r-md: 10px;
+  --focus: 0 0 0 3px rgba(76, 201, 240, .55);
+  --dur: 150ms;
+
+  /* Layout */
+  --topbar-h: 52px; --bottombar-h: 72px;
+  --side-w: 280px; --side-r-w: 340px;
+}
+@media (prefers-reduced-motion: reduce) { :root { --dur: 0ms; } }
