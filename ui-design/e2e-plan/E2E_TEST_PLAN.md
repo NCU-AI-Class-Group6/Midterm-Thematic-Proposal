@@ -1,4 +1,8 @@
-# 端對端測試規劃（Phase 0，尚未實作）
+# 端對端測試規劃（Phase 0 Hardening：E01–E15 已轉為可執行測試）
+
+實作：`ui-design/e2e/prototype.spec.mjs`；執行：`cd ui-design && npm ci && npx playwright install chromium && npm test`（Edge：`npm run test:edge`）。結果見 `docs/TEST_RESULTS.md`。
+
+對應：E01–E13 → 「E01-E15 基本流程」；E14 → 「無障礙掃描」；E13（響應式）→「響應式」，五種實際視窗。另新增 XSS、AI 目的地、拖曳／點擊、pointercancel、縮放上下限、reduced-motion、焦點保留回歸測試。（編號與原表略有調整，以測試檔標題為準。）
 
 工具：Playwright（若 A 指定其他共同工具則改用之）。瀏覽器：Chromium（Chrome）、Edge、Firefox（選配）。視窗：1440×900、768×1024、375×812。
 

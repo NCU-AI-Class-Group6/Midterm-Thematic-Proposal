@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>天文地圖 — UI 原型（Phase 0，全為 Mock）</title>
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="proto.css">
 </head>
@@ -31,8 +32,7 @@
   </div>
   <h2>天體</h2>
   <ul id="bodies" class="list" role="listbox" aria-label="天體列表"></ul>
-  <p id="empty" class="state" hidden>沒有符合的天體。</p>
-</aside>
+  </aside>
 
 <main id="stage" class="stage" tabindex="-1" aria-label="3D 天文地圖場景（Mock）">
   <canvas id="canvas" aria-hidden="true"></canvas>
@@ -64,12 +64,13 @@
 <footer class="bottombar" role="toolbar" aria-label="時間、飛行與尺度控制">
   <div class="grp" role="group" aria-label="時間">
     <button id="t-slow" aria-label="減速">⏪</button>
-    <button id="t-play" aria-label="暫停／播放" aria-pressed="false">⏸</button>
+    <button id="t-play" aria-label="暫停">⏸</button>
     <button id="t-fast" aria-label="加速">⏩</button>
-    <output id="t-rate" class="mono">1×</output>
+    <output id="t-rate" class="mono" aria-live="polite">1×</output>
   </div>
   <div class="grp" role="group" aria-label="尺度">
-    <button id="scale" aria-pressed="false">展示尺度</button>
+    <button id="scale" aria-pressed="false">切換比例模式</button>
+    <output id="scale-state" class="mono"></output>
   </div>
   <div class="grp" role="group" aria-label="飛行">
     <label>飛行速度 <input id="speed" type="range" min="1" max="5" value="3"></label>

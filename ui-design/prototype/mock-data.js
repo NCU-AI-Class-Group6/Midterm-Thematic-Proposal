@@ -10,9 +10,5 @@ window.MOCK_BODIES = [
   { id: "saturn",  zh: "土星",   en: "Saturn",  color: "#e4cf9a", type: "氣態巨行星", radiusKm: 58232, distAU: 9.58 },
 ];
 window.MOCK_AI = {
-  suggestions: ["這顆天體有多大？", "帶我飛到火星", "為什麼火星是紅色的？"],
-  reply(q, body) {
-    if (/飛|帶我|前往/.test(q)) return { tool: { name: "flyTo", args: { target: body?.id ?? "mars" } }, text: `已開始飛往${body?.zh ?? "火星"}（Mock 執行結果）。` };
-    return { text: `（Mock 回答）關於「${q}」：這是示意文字，正式回答由 A 的 AI Agent 與 C 的 RAG 提供。`, sources: ["Mock 來源：NASA Solar System Exploration（示意）"] };
-  },
+  suggestions: ["這顆天體有多大？", "帶我飛到火星", "飛往目前選取的天體"],
 };

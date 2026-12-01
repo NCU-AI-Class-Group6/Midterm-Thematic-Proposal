@@ -1,0 +1,15 @@
+{
+  "name": "astro-map-ui-prototype-tests",
+  "private": true,
+  "version": "0.0.1",
+  "description": "D 的隔離式 UI 原型測試（不屬於正式產品）",
+  "scripts": {
+    "serve": "node serve.mjs",
+    "test": "playwright test",
+    "test:edge": "playwright test --project=edge"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.0",
+    "@playwright/test": "^1.49.0"
+  }
+}
